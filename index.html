@@ -118,15 +118,15 @@ header .nav{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:upper
 .txt h2{font-size:clamp(34px,4vw,48px);margin-bottom:14px}
 @media(min-width:900px){
  .stage .in{min-height:calc(100vh - 64px);grid-template-columns:1fr 1fr;grid-template-areas:"a img" "p img";row-gap:40px;column-gap:64px;align-content:center;padding:56px 48px}
- .stage img{align-self:center;width:auto;max-width:100%;height:min(84vh,780px);justify-self:end}
+ .stage img{align-self:center;width:auto;max-width:100%;height:auto;max-height:min(84vh,780px);justify-self:end}
  .stage h1{margin:24px 0 28px}
  .slogan{font-size:clamp(48px,4.8vw,72px)}
  .intro{align-self:end}
 
- .proof{display:flex;align-items:center;gap:44px;align-self:start;margin-top:0;padding-top:36px}
+ .proof{display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px;align-self:start;margin-top:0;padding-top:36px}
  .proof b{font-size:96px}
  .proof .fc>span{white-space:nowrap}
- .proof ul{margin:0;padding:0;max-width:300px}
+ .proof ul{margin:0;padding:0;max-width:300px;flex:1 1 230px;min-width:230px}
  .proof .fc{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.hi,.proof .fc,.proof li,.stage img{opacity:1}}
