@@ -76,7 +76,8 @@ body{padding-bottom:0!important}
 .price>b{display:block;font:400 clamp(34px,3.6vw,44px)/1.05 var(--serif);letter-spacing:-.03em}
 .price>span{display:block;font:400 15px/1.5 var(--sans);color:var(--grey);margin:4px 0 14px}
 .price .btn{min-height:54px}
-@media(min-width:900px){.row2{grid-template-columns:1.1fr 1.2fr .9fr;gap:48px}}
+@media(min-width:900px){.row2{grid-template-columns:1.1fr 1.2fr .9fr;gap:48px}.row2.v{grid-template-columns:1fr 2fr}}
+.row2 .big{margin:0;max-width:40ch}
 .rates{display:grid;gap:22px;background:var(--blush);padding:clamp(24px,4vw,40px);margin:36px 0}.rates h3{font-size:clamp(28px,3vw,38px)}.rates p{margin:10px 0 0;max-width:46ch}.rates .btn{background:#fff}.rates .btn:hover{background:var(--ink)}
 @media(min-width:900px){.rates{grid-template-columns:1.5fr 1fr;align-items:center;gap:48px}}
 .two{display:grid;gap:44px}
