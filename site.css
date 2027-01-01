@@ -87,6 +87,32 @@ body{padding-bottom:0!important}
 .big{font-size:clamp(24px,2.6vw,30px);line-height:1.35;letter-spacing:-.01em}
 .small{font:400 15px/1.6 var(--sans);color:var(--grey)}
 h2+*{margin-top:24px}
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:26px 0}
+.mt{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mt{animation-play-state:paused}
+.mt ul{display:flex;margin:0;padding:0;list-style:none}
+.mt li{font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap;padding:0 clamp(28px,4vw,56px)}
+.mt li:nth-child(even){font-family:var(--hand);color:#ff8dbd;letter-spacing:0}
+@keyframes mq{to{transform:translateX(-33.3333%)}}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mt ul+ul{display:none}}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+.nums b{display:block;font:400 clamp(60px,10vw,128px)/.9 var(--serif);letter-spacing:-.05em}
+.nums div:first-child b{color:var(--deep)}
+.nums span{font-size:20px;color:var(--grey)}
+@media(min-width:900px){.nums{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:28px max(20px,calc((100vw - 1024px)/2)) 20px}
+.rl{flex:0 0 328px;margin:0;scroll-snap-align:center}
+.rl iframe{display:block;width:328px;height:660px;border:1px solid var(--line);background:#fff}
+.rl figcaption{padding-top:14px;display:grid;gap:2px}
+.rl b{font-weight:400;font-size:25px;line-height:1.15}.rl span{color:var(--grey)}.rl a{color:var(--deep);padding:8px 0}
+.aud{margin-top:28px}
+.bars{display:grid;gap:14px}.bars div{display:grid;grid-template-columns:104px 1fr 60px;align-items:center;gap:12px}
+.bars i{height:14px;width:var(--w);background:var(--pink)}.bars b,.pl b{font-weight:400;text-align:right}
+.pl li{display:flex;justify-content:space-between;border-color:#e6c9d3}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}.sw i{display:block;height:clamp(90px,12vw,150px);border:1px solid var(--line);margin-bottom:10px}.sw b{display:block;font-weight:400}.sw span{font:400 15px/1.4 var(--sans);color:var(--grey)}
+@media(min-width:900px){.sw{grid-template-columns:repeat(5,1fr)}}
+.ty{margin-top:44px}.ty p{margin:0}.ty .ta{font-size:clamp(40px,5vw,62px);line-height:1.1}.ty .ta.hand{color:var(--deep)}
+.hero2 h2 .hand{color:#fff}.wb .btn{background:#fff}.wb .btn:hover,.wb .btn:focus-visible{background:var(--ink)}
 .posts{display:grid;margin-top:8px}
 .posts a{display:grid;gap:8px;padding:28px 0;border-top:1.5px solid var(--line);text-decoration:none}
 .posts a:hover h2,.posts a:hover h3{color:var(--deep)}
