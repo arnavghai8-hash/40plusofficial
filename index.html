@@ -203,8 +203,7 @@ header .wrap{position:relative}
 .said{overflow:hidden}.said .wrap{padding-top:0!important;padding-bottom:0!important}.said .top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
 .said .top>div:first-child{max-width:760px}.said h2 .hand{display:block}.said .sub a{color:var(--deep)}.said .sub{margin:16px 0 0;font-size:20px;line-height:1.5;max-width:46ch}.said .ctl{display:flex;gap:8px}.said .ctl button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:400 20px/1 var(--sans);cursor:pointer;display:grid;place-items:center}.said .ctl button:hover{background:var(--ink);color:var(--paper)}
 .says{--e:max(20px,calc((100vw - 1024px)/2));list-style:none;margin:34px 0 0;padding:0 var(--e);display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}.says::-webkit-scrollbar{display:none}
-.says.go{width:max-content;overflow:visible;padding:0;gap:0;-webkit-animation:says 42s linear infinite;animation:says 42s linear infinite;will-change:transform}.says.go .say{margin-right:14px}
-@-webkit-keyframes says{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}@keyframes says{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.says.go{width:max-content;overflow:visible;padding:0;gap:0;will-change:transform}.says.go .say{margin-right:14px}
 .say{flex:0 0 min(82vw,400px);min-height:430px;padding:24px 22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;box-sizing:border-box}
 .say .via{margin:0;font:500 14px/1.4 var(--sans)}.say .chat{display:grid;gap:20px;margin:auto 0}
 .say blockquote{position:relative;margin:0;justify-self:start;max-width:94%;box-sizing:border-box;padding:18px 20px 20px;background:#fff;color:var(--ink);border-radius:22px 22px 22px 5px;font-size:22px;line-height:1.34}.say.lg blockquote{font-size:29px;line-height:1.18}.say.xl blockquote{font-size:38px;line-height:1.08}
@@ -244,8 +243,10 @@ b.addEventListener('click',()=>{if(a.paused){document.querySelectorAll('video').
 ['play','pause','timeupdate','ended'].forEach(e=>a.addEventListener(e,ui));document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>a.pause()))})();
 </script>
 <script>
-(()=>{const u=document.querySelector('.says');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-[...u.children].forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>i.loading='eager');u.append(c)});u.removeAttribute('tabindex');u.classList.add('go')})();
+(()=>{const u=document.querySelector('.says'),n=u.children.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+[...u.children].forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>i.loading='eager');u.append(c)});u.removeAttribute('tabindex');u.classList.add('go');
+let x=0,l=0,p=false;if(calm)u.addEventListener('click',()=>p=!p);
+const f=t=>{const d=Math.min(t-l,60);l=t;if(!p){const w=u.children[n].offsetLeft-u.children[0].offsetLeft;x-=d*(innerWidth<700?.06:.09)*(calm?.6:1);if(w>0&&-x>=w)x+=w;const m='translate3d('+x.toFixed(2)+'px,0,0)';u.style.webkitTransform=m;u.style.transform=m}requestAnimationFrame(f)};requestAnimationFrame(f)})();
 </script>
 
 
