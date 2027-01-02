@@ -197,9 +197,9 @@ header .wrap{position:relative}
 
 <style>
 .said{overflow:hidden}.said .wrap{padding-top:0!important;padding-bottom:0!important}.said .top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
-.said .ctl{display:flex;gap:8px}.said .ctl button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:400 20px/1 var(--sans);cursor:pointer;display:grid;place-items:center}.said .ctl button:hover{background:var(--ink);color:var(--paper)}
-.says{--e:max(20px,calc((100vw - 1180px)/2));list-style:none;margin:34px 0 0;padding:0 var(--e);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--e);scrollbar-width:none}.says::-webkit-scrollbar{display:none}
-.say{flex:0 0 min(82vw,400px);min-height:430px;padding:24px 22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;scroll-snap-align:start;box-sizing:border-box}
+.said .top>div:first-child{max-width:680px}.said .sub{margin:16px 0 0;font-size:20px;line-height:1.5;max-width:46ch}.said .ctl{display:flex;gap:8px}.said .ctl button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:400 20px/1 var(--sans);cursor:pointer;display:grid;place-items:center}.said .ctl button:hover{background:var(--ink);color:var(--paper)}
+.says{--e:max(20px,calc((100vw - 1180px)/2));list-style:none;margin:34px 0 0;padding:0 var(--e);display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}.says::-webkit-scrollbar{display:none}
+.say{flex:0 0 min(82vw,400px);min-height:430px;padding:24px 22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;box-sizing:border-box}
 .say .via{margin:0;font:500 14px/1.4 var(--sans)}.say .chat{display:grid;gap:20px;margin:auto 0}
 .say blockquote{position:relative;margin:0;justify-self:start;max-width:94%;box-sizing:border-box;padding:18px 20px 20px;background:#fff;color:var(--ink);border-radius:22px 22px 22px 5px;font-size:22px;line-height:1.34}.say.lg blockquote{font-size:29px;line-height:1.18}.say.xl blockquote{font-size:38px;line-height:1.08}
 .say .hrt{position:absolute;left:16px;bottom:-15px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(42,38,34,.25);color:var(--pink);font:400 16px/30px var(--sans);text-align:center}
@@ -207,7 +207,7 @@ header .wrap{position:relative}
 .say.pink{background:var(--pink);color:#1d1917}.say.deep{background:var(--deep);color:#fff}.say.ink{background:var(--ink);color:#FBF8F3}.say.blush{background:#F3CBD9;color:var(--ink)}.say.paper{background:#EFE7DA;color:var(--ink)}.say.pink .re p,.say.deep .re p{background:var(--ink);color:#FBF8F3}
 .said .note{margin:22px 0 0;font:400 14px/1.5 var(--sans);color:var(--grey)}
 </style>
-<section class="sec said" id="said" aria-label="Messages from clients"><div class="wrap"><div class="top fade"><h2>and in <span class="hand">theirs.</span></h2>
+<section class="sec said" id="said" aria-label="Messages from clients"><div class="wrap"><div class="top fade"><div><h2>your coach in session, <span class="hand">your friend after.</span></h2><p class="sub">No two women get the same advice from me. And when our session ends, I&#8217;m still a message away.</p></div>
   <div class="ctl"><button type="button" data-s="-1" aria-label="Previous message">&#8592;</button><button type="button" data-s="0" aria-label="Pause the slider">&#10073;&#10073;</button><button type="button" data-s="1" aria-label="Next message">&#8594;</button></div></div></div>
   <ul class="says" tabindex="0" aria-label="Client messages">
     <li class="say deep xl"><p class="via">a client, on WhatsApp</p><div class="chat"><blockquote>The award for the best coach goes to my Nikk! &#129321;</blockquote></div></li>
@@ -223,13 +223,16 @@ header .wrap{position:relative}
   <div class="wrap"><p class="note">Real messages sent to me by clients. Names left out for their privacy, some trimmed, spelling tidied.</p></div>
 </section>
 <script>
-(()=>{const u=document.querySelector('.says'),b=document.querySelector('.said [data-s="0"]');const al=()=>{const t=document.querySelector('.said .top').getBoundingClientRect().left;u.style.setProperty('--e',t+'px')};al();addEventListener('resize',al);let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=0,seen=0;
-const step=()=>u.children[1].offsetLeft-u.children[0].offsetLeft,go=d=>{const m=u.scrollWidth-u.clientWidth,x=u.scrollLeft;u.scrollTo({left:d>0&&x>=m-8?0:d<0&&x<=8?m:x+d*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+(()=>{const u=document.querySelector('.says'),b=document.querySelector('.said [data-s="0"]'),n=u.children.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+[...u.children].forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');u.append(c)});
+const al=()=>u.style.setProperty('--e',document.querySelector('.said .top').getBoundingClientRect().left+'px');al();addEventListener('resize',al);
+let on=!calm,hold=0,seen=0,touch=0,x=0,last=0;const loop=()=>u.children[n].offsetLeft-u.children[0].offsetLeft,step=()=>u.children[1].offsetLeft-u.children[0].offsetLeft;
 const lab=()=>{b.innerHTML=on?'&#10073;&#10073;':'&#9654;&#xFE0E;';b.setAttribute('aria-label',on?'Pause the slider':'Play the slider')};lab();
-document.querySelectorAll('.said [data-s]').forEach(e=>e.addEventListener('click',()=>{const d=+e.dataset.s;if(d){go(d);hold=Date.now()+5000}else{on=!on;lab()}}));
-let over=0;u.addEventListener('mouseenter',()=>over=1);u.addEventListener('mouseleave',()=>over=0);u.addEventListener('focus',()=>over=1);u.addEventListener('blur',()=>over=0);['touchstart','wheel'].forEach(t=>u.addEventListener(t,()=>hold=Date.now()+5000,{passive:true}));
-new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.3}).observe(u);
-setInterval(()=>{if(on&&seen&&!over&&Date.now()>hold&&!document.hidden)go(1)},2600)})();
+document.querySelectorAll('.said [data-s]').forEach(e=>e.addEventListener('click',()=>{const d=+e.dataset.s;if(!d){on=!on;lab();return}const L=loop();if(d<0&&u.scrollLeft<step())u.scrollLeft+=L;else if(d>0&&u.scrollLeft>=L)u.scrollLeft-=L;hold=performance.now()+1200;u.scrollTo({left:u.scrollLeft+d*step(),behavior:calm?'auto':'smooth'})}));
+u.addEventListener('touchstart',()=>touch=1,{passive:true});['touchend','touchcancel'].forEach(t=>u.addEventListener(t,()=>{touch=0;hold=performance.now()+1500},{passive:true}));
+u.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))hold=performance.now()+1000},{passive:true});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(u);
+const tick=t=>{const dt=Math.min(50,t-last)/1000;last=t;if(on&&seen&&!touch&&t>hold){if(Math.abs(x-u.scrollLeft)>2)x=u.scrollLeft;x+=dt*(innerWidth<700?65:90);const L=loop();if(x>=L)x-=L;u.scrollLeft=x}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 </script>
 
 
